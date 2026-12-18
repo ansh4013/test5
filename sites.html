@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Site Manager</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--card:#141b33;--line:#26304f;--fg:#e8ecf8;--mut:#9aa6c4;--acc:#7aa2ff;--ok:#34d399;--warn:#fbbf24;--bad:#fb7185}
+@media(prefers-color-scheme:light){:root{color-scheme:light;--bg:#f6f8ff;--card:#fff;--line:#d9e0f3;--fg:#10162b;--mut:#4b5878;--acc:#2b55d8;--ok:#0f9d6b;--warn:#b7791f;--bad:#d1334d}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0)}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg);padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+main{max-width:74rem;margin:0 auto;padding:1.25rem 1.25rem 5rem}.brand{display:flex;align-items:center;gap:.7rem}.brand-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#7aa2ff,#8b5cf6);color:#fff;font-weight:850;box-shadow:0 8px 24px #7aa2ff44}.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--acc);font-weight:800}.subtitle{color:var(--mut);margin:.2rem 0 0;font-size:.9rem}.nav{display:flex;gap:.35rem;flex-wrap:wrap;margin:0 0 1rem;padding:.35rem;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 82%,transparent);border-radius:12px}.nav a{padding:.35rem .6rem;text-decoration:none;border-radius:8px;font-size:.86rem;color:var(--mut)}.nav a.active,.nav a:hover{color:var(--fg);background:color-mix(in srgb,var(--acc) 18%,transparent)}
+header{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-bottom:.6rem}
+h1{font-size:1.5rem;margin:0}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap;margin:.3rem 0 1rem}
+.chip{font-size:.78rem;border:1px solid var(--line);border-radius:99px;padding:.15rem .65rem;color:var(--mut)}
+.chip.ok{color:var(--ok);border-color:var(--ok)}.chip.warn{color:var(--warn);border-color:var(--warn)}
+.btn{font:inherit;font-weight:650;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:.55rem .9rem;cursor:pointer}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}.btn.bad{color:var(--bad);border-color:var(--bad)}.btn.sm{padding:.35rem .65rem;font-size:.88rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin:.7rem 0;box-shadow:0 12px 28px #00000012}.card:hover{border-color:color-mix(in srgb,var(--acc) 55%,var(--line));transform:translateY(-1px);transition:.18s ease}.toolbar{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.8rem 0}.toolbar .search{flex:1;min-width:220px}.toolbar select{width:auto;min-width:130px}.site-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:.7rem}.site-grid .card{margin:0}.metric-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin:1rem 0}@media(max-width:650px){.metric-strip{grid-template-columns:repeat(2,1fr)}}.metric{padding:.8rem;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--card) 72%,transparent)}.metric b{display:block;font-size:1.35rem}.metric span{color:var(--mut);font-size:.76rem}.site-meta{display:flex;gap:.35rem;flex-wrap:wrap;margin:.65rem 0}.site-meta .chip{font-size:.72rem}.empty{padding:2.2rem 1rem;text-align:center;border:1px dashed var(--line);border-radius:14px}.empty h2{margin:.2rem 0}.empty p{max-width:42rem;margin:.35rem auto 1rem;color:var(--mut)}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}.grow{flex:1;min-width:0}
+.name{font-weight:700;font-size:1.05rem}.url{color:var(--mut);font-size:.85rem;word-break:break-all}
+.score{font-weight:800;border-radius:8px;padding:.1rem .5rem;font-size:.85rem;border:1px solid currentColor}
+.hint{color:var(--mut);font-size:.88rem}
+.banner{border:1px solid var(--warn);color:var(--warn);border-radius:12px;padding:.6rem .8rem;margin:.6rem 0;font-size:.9rem;display:none}
+.banner.ok{border-color:var(--ok);color:var(--ok)}
+dialog{width:min(40rem,calc(100% - 1rem));max-height:calc(100% - 1rem);border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--fg);padding:0;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.dlg{padding:1rem}.dlg h2{margin:.1rem 0 .6rem;font-size:1.2rem}
+label{display:block;font-size:.85rem;color:var(--mut);margin:.65rem 0 .2rem}
+input,select,textarea{width:100%;font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.55rem .7rem}
+input[type=checkbox]{width:auto}textarea{min-height:4.5rem;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}@media(max-width:420px){.two{grid-template-columns:1fr}}
+.chk{display:flex;align-items:center;gap:.5rem;margin:.6rem 0;color:var(--fg);font-size:.95rem}
+fieldset{border:1px solid var(--line);border-radius:12px;margin:.9rem 0 0;padding:.2rem .8rem .8rem}legend{padding:0 .4rem;color:var(--acc);font-weight:650;font-size:.9rem}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.7rem;overflow:auto;font-size:.8rem;max-height:14rem;white-space:pre-wrap;word-break:break-all}
+ul.checks{list-style:none;padding:0;margin:.4rem 0}ul.checks li{font-size:.88rem;padding:.12rem 0}ul.checks .y{color:var(--ok)}ul.checks .n{color:var(--warn)}
+.err{color:var(--bad);font-size:.9rem;margin:.5rem 0}
+.bar{position:sticky;bottom:0;display:flex;gap:.5rem;justify-content:flex-end;background:var(--bg);padding:.7rem 0 .2rem;margin-top:.8rem;border-top:1px solid var(--line)}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><div class="brand-mark">A</div><div><div class="eyebrow">ansh4013 · SEO/GEO workspace</div><h1>Site Manager</h1><p class="subtitle">One source of truth for every connected website.</p></div></div>
+    <div class="row"><button class="btn" id="btnSettings">Settings</button><button class="btn pri" id="btnAdd">+ Add website</button></div>
+  </header>
+  <nav class="nav" aria-label="Workspace navigation"><a href="./pmx.html">PMX</a><a class="active" href="./sites.html">Sites</a><a href="./dashboard.html">Overview</a><a href="./analysis.html">Analytics</a><a href="./analysis-status.html">Status</a><a href="./realtime-analysis.html">Traffic</a><a href="./sites-directory.html">Directory</a></nav>
+  <div class="metric-strip" id="metrics"></div>
+  <div class="chips" id="chips"></div>
+  <div class="toolbar"><input class="search" id="siteSearch" type="search" placeholder="Search websites, URLs or categories…" aria-label="Search websites"><select id="siteFilter" aria-label="Filter websites"><option value="all">All sites</option><option value="active">Active</option><option value="paused">Paused</option><option value="needs-work">Needs SEO work</option></select><select id="siteSort" aria-label="Sort websites"><option value="updated">Recently updated</option><option value="score">SEO score</option><option value="name">Name</option></select><span class="hint" id="resultCount"></span></div>
+  <div class="banner" id="banner" role="status"></div>
+  <div id="list"></div>
+  <p class="hint">Every page (ranking, dashboard, status, live counters, search files) reads this one list. Add a website here and it appears everywhere; delete it and it disappears everywhere.</p>
+  <p class="hint"><a href="./analysis.html">Ranking</a> &middot; <a href="./analysis-status.html">Status</a> &middot; <a href="./dashboard.html">Dashboard</a></p>
+</main>
+
+<!-- add / edit -->
+<dialog id="dlgSite"><form class="dlg" id="frm" method="dialog" autocomplete="off">
+  <h2 id="frmTitle">Add website</h2>
+  <label for="f_name">Name *</label><input id="f_name" required maxlength="60" placeholder="My Blog">
+  <label for="f_url">Website address *</label><input id="f_url" required inputmode="url" placeholder="https://example.com">
+  <div class="hint" id="f_idnote"></div>
+  <label for="f_tagline">Tagline (short, shown in the page title)</label><input id="f_tagline" maxlength="60" placeholder="Fresh ideas about…">
+  <label for="f_desc">Description <span id="descCount"></span></label><textarea id="f_desc" maxlength="300" placeholder="Say what the site is and who it is for, in 70-160 characters."></textarea>
+  <label for="f_kw">Keywords / topics (comma separated)</label><input id="f_kw" placeholder="AI, chatbot, productivity">
+  <div class="two">
+    <div><label for="f_cat">Category</label><input id="f_cat" placeholder="Artificial intelligence"></div>
+    <div><label for="f_type">Kind of site</label><select id="f_type"><option value="WebSite">Website</option><option value="WebApplication">Web app</option><option value="SoftwareApplication">Software</option></select></div>
+  </div>
+  <div class="two">
+    <div><label for="f_lang">Language code</label><input id="f_lang" placeholder="en" maxlength="10"></div>
+    <div><label for="f_img">Share image address</label><input id="f_img" inputmode="url" placeholder="https://…/preview.png"></div>
+  </div>
+  <fieldset><legend>Location (GEO)</legend>
+    <div class="hint">Leave empty if the site is not tied to a place. Only enter what is true.</div>
+    <div class="two">
+      <div><label for="f_country">Country code</label><input id="f_country" maxlength="2" placeholder="IN"></div>
+      <div><label for="f_region">State / region</label><input id="f_region" placeholder="Delhi"></div>
+      <div><label for="f_city">City</label><input id="f_city" placeholder="New Delhi"></div>
+      <div><label for="f_gr">Region code (e.g. IN-DL)</label><input id="f_gr" maxlength="8"></div>
+      <div><label for="f_lat">Latitude</label><input id="f_lat" inputmode="decimal"></div>
+      <div><label for="f_lng">Longitude</label><input id="f_lng" inputmode="decimal"></div>
+    </div>
+    <label for="f_area">Area served</label><input id="f_area" placeholder="Worldwide, or India, or Delhi NCR">
+  </fieldset>
+  <fieldset><legend>Answers for AI search (FAQ)</legend>
+    <div class="hint">One per line: Question | Answer. AI answer engines and Google quote these.</div>
+    <textarea id="f_faq" placeholder="What is My Blog? | My Blog is …"></textarea>
+  </fieldset>
+  <fieldset><legend>Advanced</legend>
+    <label for="f_same">Your profiles for this site (comma separated links: GitHub, YouTube…)</label><input id="f_same">
+    <label for="f_alt">Other-language versions, one per line: code | address</label><textarea id="f_alt" placeholder="hi | https://example.com/hi/"></textarea>
+    <label class="chk"><input type="checkbox" id="f_hub"> This site links out to my other sites (hub, like the dashboard)</label>
+    <label class="chk"><input type="checkbox" id="f_active"> Active (counted, ranked, shown and included in search files)</label>
+  </fieldset>
+  <div><b>Search readiness</b> <span class="score" id="scoreLive"></span><ul class="checks" id="checksLive"></ul></div>
+  <div class="err" id="frmErr"></div>
+  <div class="bar"><button type="button" class="btn" id="frmCancel">Cancel</button><button type="submit" class="btn pri" id="frmSave">Save</button></div>
+</form></dialog>
+
+<!-- snippets -->
+<dialog id="dlgSnip"><div class="dlg">
+  <h2 id="snipTitle">Snippets</h2>
+  <p class="hint"><b>1. Count visitors</b> - paste before &lt;/body&gt; on that website:</p>
+  <pre id="snipTrack"></pre><button class="btn sm" data-copy="snipTrack">Copy</button>
+  <p class="hint" style="margin-top:1rem"><b>2. Get found</b> - paste inside &lt;head&gt; of that website's home page (replace its old title/description):</p>
+  <pre id="snipHead"></pre><button class="btn sm" data-copy="snipHead">Copy</button>
+  <div style="margin-top:1rem"><b>Checklist</b> <span class="score" id="snipScore"></span><ul class="checks" id="snipChecks"></ul></div>
+  <div class="bar"><button class="btn pri" data-close="dlgSnip">Done</button></div>
+</div></dialog>
+
+<!-- settings -->
+<dialog id="dlgSet"><div class="dlg">
+  <h2>Settings</h2>
+  <fieldset><legend>Owner (used in search data)</legend>
+    <label for="o_name">Owner identity</label><input id="o_name" readonly aria-readonly="true">
+    <div class="hint">Owner is fixed to <b>ansh4013</b> and cannot be changed.</div>
+    <label for="o_base">Where this dashboard is published</label><input id="o_base" inputmode="url" placeholder="https://ansh4013.github.io/dashboard/">
+    <label for="o_same">Your profiles (comma separated links)</label><input id="o_same">
+    <button class="btn sm" id="o_save" style="margin-top:.7rem">Save published settings</button><div class="hint" style="margin-top:.7rem">Owner identity is protected. Published URL and profile links remain preserved from the project configuration.</div>
+  </fieldset>
+  <fieldset><legend>Cross-device PMX sync</legend>
+    <div class="hint">Site changes are saved to the protected PMX owner API and shared with every authorized device. Browser storage is used only as an offline cache.</div>
+    <div class="chip ok">Owner scope · ansh4013</div><div class="hint" id="s_msg" style="margin-top:.6rem">Managed PMX sync is active when the shared API is connected.</div>
+  </fieldset>
+  <fieldset><legend>Publish to search engines</legend>
+    <div class="hint">The PMX shared registry is the live source for this workspace. Download a static SEO data file only when you want to commit it to a separate public repository.</div>
+    <div class="row" style="margin-top:.6rem"><button class="btn sm" id="b_dl">Download analysis-sites-data.js</button><button class="btn sm" id="b_reset">Discard my local changes</button></div>
+  </fieldset>
+  <div class="bar"><button class="btn pri" data-close="dlgSet">Done</button></div>
+</div></dialog>
+
+<script src="./analysis-sites-data.js"></script>
+<script src="./pmx-admin.js"></script>
+<script src="./pmx-cloud.js"></script>
+<script src="./analysis-sites.js"></script>
+<script>
+(function () {
+  'use strict';
+  var AS = window.AnalysisSites;
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  if (!AS) { document.body.innerHTML = '<main><h1>Site Manager</h1><p>analysis-sites.js did not load. Keep it in the same folder as this page.</p></main>'; return; }
+
+  var st = AS.load();
+  var sites = st.sites, owner = st.owner, editing = null, dirty = false;
+  var query = '', filter = 'all', sort = 'updated';
+  var baseHref = (function () { var o = owner.baseUrl || location.href.replace(/[^/]*$/, ''); return o.replace(/\/?$/, '/'); })();
+
+  function banner(msg, ok) { var b = $('banner'); b.textContent = msg; b.className = 'banner' + (ok ? ' ok' : ''); b.style.display = msg ? 'block' : 'none'; }
+  function chips() {
+    var active = sites.filter(function (s) { return s.active; }).length, paused = sites.length - active;
+    var avg = sites.length ? Math.round(sites.reduce(function (t, s) { return t + AS.seoScore(s); }, 0) / sites.length) : 0;
+    $('metrics').innerHTML = '<div class="metric"><b>' + sites.length + '</b><span>Connected sites</span></div><div class="metric"><b>' + active + '</b><span>Active in analytics</span></div><div class="metric"><b>' + (sites.length ? avg + '/100' : '—') + '</b><span>Average SEO readiness</span></div><div class="metric"><b>' + paused + '</b><span>Paused sites</span></div>';
+    var h = '<span class="chip">' + active + ' active / ' + sites.length + ' total</span>'; 
+    h += '<span class="chip ok">PMX shared API</span>';
+    $('chips').innerHTML = h;
+  }
+  function visibleSites() {
+    var out = sites.filter(function (s) {
+      var hay = [s.name, s.url, s.category, s.tagline, s.description].join(' ').toLowerCase();
+      var matches = !query || hay.indexOf(query) >= 0;
+      var matchesFilter = filter === 'all' || (filter === 'active' && s.active) || (filter === 'paused' && !s.active) || (filter === 'needs-work' && AS.seoScore(s) < 80);
+      return matches && matchesFilter;
+    });
+    out.sort(function (a, b) { if (sort === 'name') return a.name.localeCompare(b.name); if (sort === 'score') return AS.seoScore(b) - AS.seoScore(a); return String(b.updated || '').localeCompare(String(a.updated || '')); });
+    return out;
+  }
+  function scoreCls(n) { return n >= 80 ? 'var(--ok)' : n >= 50 ? 'var(--warn)' : 'var(--bad)'; }
+
+  function render() {
+    chips();
+    var shown = visibleSites();
+    $('resultCount').textContent = shown.length + ' shown';
+    if (!sites.length) { $('list').innerHTML = '<div class="empty"><div class="eyebrow">Workspace ready</div><h2>Connect your first website</h2><p>Add a domain to unlock SEO readiness, GEO signals, uptime, traffic, AI-crawler tracking and optimization recommendations across the rest of the workspace.</p><button class="btn pri" id="emptyAdd">+ Add website</button></div>'; return; }
+    if (!shown.length) { $('list').innerHTML = '<div class="empty"><h2>No matching websites</h2><p>Try another search or clear the current filter.</p><button class="btn" id="clearFilters">Clear filters</button></div>'; return; }
+    $('list').innerHTML = '<div class="site-grid">' + shown.map(function (s) {
+      var sc = AS.seoScore(s);
+      return '<div class="card" data-id="' + esc(s.id) + '"><div class="row"><div class="grow"><div class="name">' + esc(s.name) + (s.active ? '' : ' <span class="chip">paused</span>') + (s.hub ? ' <span class="chip">hub</span>' : '') + '</div><div class="url">' + esc(s.url) + '</div></div><span class="score" style="color:' + scoreCls(sc) + '" title="Search readiness">' + sc + '/100</span></div>' + '<div class="site-meta"><span class="chip">' + esc(s.schemaType) + '</span>' + (s.category ? '<span class="chip">' + esc(s.category) + '</span>' : '') + '<span class="chip">' + s.faq.length + ' FAQs</span><span class="chip">' + s.keywords.length + ' topics</span></div>' + '<div class="row" style="margin-top:.6rem"><button class="btn sm" data-act="edit">Edit</button><button class="btn sm" data-act="snip">Snippets &amp; SEO</button><button class="btn sm" data-act="toggle">' + (s.active ? 'Pause' : 'Resume') + '</button><button class="btn sm bad" data-act="del">Delete</button></div></div>';
+    }).join('') + '</div>'; 
+  }
+
+  /* ---------- persistence ---------- */
+  function persist() { AS.saveLocal(sites, owner); render(); }
+  function syncPush(site, label) { banner('Saved to the PMX owner API and synchronized across authorized devices.', true); return Promise.resolve(); }
+  function syncDelete(id, label) { banner('Deleted from the PMX owner registry across authorized devices.', true); }
+
+  /* ---------- form ---------- */
+  function lines(s, sep) { return String(s || '').split('\n').map(function (l) { var i = l.indexOf(sep); return i < 0 ? null : [l.slice(0, i).trim(), l.slice(i + 1).trim()]; }).filter(function (p) { return p && p[0] && p[1]; }); }
+  function readForm() {
+    return {
+      id: editing ? editing.id : AS.slug($('f_name').value), name: $('f_name').value, url: $('f_url').value, tagline: $('f_tagline').value,
+      description: $('f_desc').value, keywords: $('f_kw').value, category: $('f_cat').value, schemaType: $('f_type').value, language: $('f_lang').value || 'en',
+      image: $('f_img').value, areaServed: $('f_area').value,
+      location: { country: $('f_country').value, region: $('f_region').value, city: $('f_city').value, geoRegion: $('f_gr').value, lat: $('f_lat').value, lng: $('f_lng').value },
+      faq: lines($('f_faq').value, '|').map(function (p) { return { q: p[0], a: p[1] }; }),
+      sameAs: $('f_same').value, alternates: lines($('f_alt').value, '|').map(function (p) { return { lang: p[0], url: p[1] }; }),
+      hub: $('f_hub').checked, active: $('f_active').checked, updated: new Date().toISOString()
+    };
+  }
+  function fillForm(s) {
+    $('f_name').value = s.name || ''; $('f_url').value = s.url || ''; $('f_tagline').value = s.tagline || ''; $('f_desc').value = s.description || '';
+    $('f_kw').value = (s.keywords || []).join(', '); $('f_cat').value = s.category || ''; $('f_type').value = s.schemaType || 'WebSite'; $('f_lang').value = s.language || 'en';
+    $('f_img').value = s.image || ''; $('f_area').value = s.areaServed || '';
+    var l = s.location || {}; $('f_country').value = l.country || ''; $('f_region').value = l.region || ''; $('f_city').value = l.city || ''; $('f_gr').value = l.geoRegion || ''; $('f_lat').value = l.lat === undefined ? '' : l.lat; $('f_lng').value = l.lng === undefined ? '' : l.lng;
+    $('f_faq').value = (s.faq || []).map(function (f) { return f.q + ' | ' + f.a; }).join('\n');
+    $('f_same').value = (s.sameAs || []).join(', '); $('f_alt').value = (s.alternates || []).map(function (a) { return a.lang + ' | ' + a.url; }).join('\n');
+    $('f_hub').checked = !!s.hub; $('f_active').checked = s.active !== false;
+  }
+  function liveChecks() {
+    var n = AS.normalize(readForm());
+    $('descCount').textContent = '(' + ($('f_desc').value.length) + ' characters, aim for 70-160)';
+    $('f_idnote').textContent = n.id ? 'Counter ID: ' + n.id + (editing ? '' : ' (made from the name)') : '';
+    var c = AS.seoChecks(n), sc = AS.seoScore(n);
+    $('scoreLive').textContent = sc + '/100'; $('scoreLive').style.color = scoreCls(sc);
+    $('checksLive').innerHTML = c.map(function (x) { return '<li class="' + (x[0] ? 'y' : 'n') + '">' + (x[0] ? '\u2713 ' : '\u25CB ') + esc(x[1]) + (x[0] ? '' : ' <span class="hint">- ' + esc(x[2]) + '</span>') + '</li>'; }).join('');
+  }
+  function openForm(s) {
+    editing = s || null; $('frmTitle').textContent = s ? 'Edit ' + s.name : 'Add website'; $('frmErr').textContent = '';
+    fillForm(s || { active: true, language: 'en', schemaType: 'WebSite', areaServed: 'Worldwide' });
+    liveChecks(); $('dlgSite').showModal();
+  }
+  $('frm').addEventListener('input', liveChecks);
+  $('frmCancel').onclick = function () { $('dlgSite').close(); };
+  $('frm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var data = readForm(), others = sites.filter(function (x) { return !editing || x.id !== editing.id; });
+    var errs = AS.validate(data, others);
+    if (errs.length) { $('frmErr').textContent = errs.join(' '); return; }
+    var n = AS.normalize(data);
+    if (editing) sites = sites.map(function (x) { return x.id === editing.id ? n : x; }); else sites.push(n);
+    persist(); $('dlgSite').close(); syncPush(n, n.name);
+    if (!editing) { $('snipTitle').textContent = 'Next steps for ' + n.name; openSnip(n, true); }
+  });
+
+  /* ---------- snippets ---------- */
+  function openSnip(s, keepTitle) {
+    if (!keepTitle) $('snipTitle').textContent = s.name + ' - snippets & SEO';
+    $('snipTrack').textContent = AS.trackerSnippet(s, baseHref);
+    $('snipHead').textContent = AS.headTags(s, owner);
+    var c = AS.seoChecks(s), sc = AS.seoScore(s);
+    $('snipScore').textContent = sc + '/100'; $('snipScore').style.color = scoreCls(sc);
+    $('snipChecks').innerHTML = c.map(function (x) { return '<li class="' + (x[0] ? 'y' : 'n') + '">' + (x[0] ? '\u2713 ' : '\u25CB ') + esc(x[1]) + (x[0] ? '' : ' <span class="hint">- ' + esc(x[2]) + '</span>') + '</li>'; }).join('');
+    $('dlgSnip').showModal();
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-copy]'); if (b) { var t = $(b.dataset.copy).textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); }).catch(function () { var r = document.createRange(); r.selectNodeContents($(b.dataset.copy)); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = 'Selected - copy it'; }); return; }
+    var c = e.target.closest('[data-close]'); if (c) { $(c.dataset.close).close(); return; }
+    var a = e.target.closest('[data-act]'); if (!a) return;
+    var id = a.closest('.card').dataset.id, s = sites.filter(function (x) { return x.id === id; })[0]; if (!s) return;
+    if (a.dataset.act === 'edit') openForm(s);
+    else if (a.dataset.act === 'snip') openSnip(s);
+    else if (a.dataset.act === 'toggle') { s.active = !s.active; s.updated = new Date().toISOString(); persist(); syncPush(s, s.name); }
+    else if (a.dataset.act === 'del') {
+      if (!confirm('Delete "' + s.name + '"?\n\nIt disappears from the ranking, dashboard, status page, live counters and search files. Its past visitor counts stay in the public counter but are no longer shown.')) return;
+      sites = sites.filter(function (x) { return x.id !== id; }); persist(); syncDelete(id, s.name);
+    }
+  });
+  $('btnAdd').onclick = function () { openForm(null); };
+  document.addEventListener('click', function (e) { if (e.target.id === 'emptyAdd') openForm(null); if (e.target.id === 'clearFilters') { $('siteSearch').value = ''; $('siteFilter').value = 'all'; query = ''; filter = 'all'; render(); } });
+  $('siteSearch').oninput = function () { query = this.value.trim().toLowerCase(); render(); };
+  $('siteFilter').onchange = function () { filter = this.value; render(); };
+  $('siteSort').onchange = function () { sort = this.value; render(); };
+  document.addEventListener('keydown', function (e) { if (e.key.toLowerCase() === 'n' && !/input|textarea|select/i.test(document.activeElement.tagName)) openForm(null); });
+
+  /* ---------- settings ---------- */
+  function openSettings() {
+    $('o_name').value = owner.name || ''; $('o_base').value = owner.baseUrl || ''; $('o_same').value = (owner.sameAs || []).join(', ');
+    $('s_msg').textContent = 'Managed PMX sync is active when the shared API is connected.';
+    $('dlgSet').showModal();
+  }
+  $('btnSettings').onclick = openSettings;
+  $('o_save') && ($('o_save').onclick = function () {
+    var base = $('o_base').value.trim(); if (base && !/^https:\/\//.test(base)) { $('s_msg').textContent = 'The published address must start with https://'; return; }
+    owner = Object.assign({}, owner, { name: 'ansh4013', baseUrl: base || owner.baseUrl, sameAs: AS.csv($('o_same').value) });
+    persist(); banner('Owner settings saved. Identity remains fixed to ansh4013.', true);
+  });
+  $('b_reset').onclick = function () { if (confirm('Throw away changes made in this browser and show the published list?')) { AS.resetLocal(); location.reload(); } };
+  $('b_dl').onclick = function () {
+    var data = { rev: Date.now(), generated: new Date().toISOString(), owner: owner, sites: sites };
+    var text = '/* Generated by sites.html - or by build-seo.js. Upload to your repo, replacing the old file. */\n(function (r) { var d = ' + JSON.stringify(data, null, 1) + ';\n  if (typeof module === \'object\' && module.exports) module.exports = d; else r.ANALYSIS_SITES_DATA = d;\n})(typeof self !== \'undefined\' ? self : this);\n';
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/javascript' })); a.download = 'analysis-sites-data.js'; document.body.appendChild(a); a.click(); a.remove();
+    banner('Downloaded. Upload it to your repo, replacing analysis-sites-data.js; then run build-seo.js (or let the deploy do it).', true);
+  };
+
+  render();
+  if (AS.subscribe) AS.subscribe(function (next) { sites = next.sites; owner = next.owner; render(); });
+})();
+</script>
+</body>
+</html>

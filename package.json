@@ -2,8 +2,8 @@
   "name": "pmx-owner-control",
   "private": true,
   "version": "1.0.0",
-  "scripts": {
-    "build": "node build.mjs"
+  "engines": {
+    "node": "22.x"
   },
   "dependencies": {
     "mysql2": "^3.27.0",

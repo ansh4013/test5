@@ -1,8 +1,8 @@
 {
   "version": 2,
   "framework": null,
-  "buildCommand": "",
   "installCommand": "npm install",
+  "buildCommand": "echo static-site",
   "outputDirectory": ".",
   "functions": {
     "api/**/*.js": { "maxDuration": 30 }

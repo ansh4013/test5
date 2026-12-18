@@ -1,6 +1,6 @@
 /**
  * analysis-config.js
- * -----------------
+ * ----------------
  * Single place to configure the Analysis Ranking System.
  * Works in the browser (window.NEXORA_RANKING_CONFIG) and in Node (require).
  */
